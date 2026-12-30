@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Me Avise — organizador pessoal de lembretes, rotinas e compromissos para Android.">
+  <meta name="description" content="Me Avise — organizador pessoal de lembretes, rotinas e compromissos para Android, com backup manual criptografado e opcional no Google Drive.">
   <meta name="theme-color" content="#6650A4">
   <title>Me Avise — lembretes, rotinas e compromissos</title>
   <style>
@@ -221,6 +221,18 @@
     .feature h3 { margin: 0 0 8px; font-size: 1.12rem; }
     .feature p { margin: 0; color: var(--muted); font-size: .95rem; }
 
+    .backup-note {
+      margin: 22px 0 0;
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: .95rem;
+    }
+    .backup-note strong { color: var(--text); }
+    .backup-note a { color: var(--accent); font-weight: 750; }
+
     .how {
       display: grid;
       grid-template-columns: .9fr 1.1fr;
@@ -274,6 +286,7 @@
     }
     .privacy-card h3 { margin: 0 0 10px; font-size: 1.45rem; }
     .privacy-card p { margin: 0; color: var(--muted); }
+    .privacy-card .privacy-ads { margin-top: 14px; }
     .privacy-points { display: grid; gap: 10px; align-content: center; }
     .privacy-point { padding: 11px 13px; border-radius: 12px; background: rgba(255,255,255,.04); color: #dbe2e8; font-size: .92rem; }
 
@@ -314,6 +327,7 @@
       <div class="nav-links">
         <a href="#recursos">Recursos</a>
         <a href="#capturas">Capturas</a>
+        <a href="#backup">Backup</a>
         <a href="https://lanajuliana1987.github.io/me-avise-privacy/">Privacidade</a>
       </div>
     </nav>
@@ -426,18 +440,59 @@
       </div>
     </section>
 
-    <section class="shell">
+    <section class="shell" id="backup">
+      <span class="section-kicker">Novidade da versão 0.1.5</span>
+      <h2>Backup criptografado, só quando você pedir.</h2>
+      <p class="section-intro">O Me Avise funciona sem conta e guarda seus dados no aparelho. Se quiser uma cópia de segurança para reinstalar o app ou trocar de celular, você pode salvá-la no seu próprio Google Drive ou em um arquivo.</p>
+      <div class="features">
+        <article class="feature">
+          <div class="feature-icon" aria-hidden="true">☁</div>
+          <h3>Acesso ao Google Drive</h3>
+          <p>O app só pede acesso quando você toca em “Conectar Google Drive”. A permissão vale apenas para uma pasta privada do Me Avise e serve para salvar, conferir e restaurar suas cópias. O app não vê seus outros arquivos. O e-mail da conta é usado para confirmar o destino do backup.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon" aria-hidden="true">🔒</div>
+          <h3>Criptografia no aparelho</h3>
+          <p>O conteúdo da cópia é criptografado com AES-256-GCM antes de sair do celular. Ela inclui lembretes, rotinas, compromissos e algumas preferências, como o nome da assistente e o tom e a velocidade da voz. Depois do envio, o app baixa a cópia e confere se está íntegra.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon" aria-hidden="true">🔑</div>
+          <h3>Frase de recuperação</h3>
+          <p>Você cria uma frase com pelo menos 10 caracteres, de preferência 4 ou mais palavras. Ela não é enviada ao Drive. Se você perder a frase, não será possível restaurar as cópias: nem o Me Avise nem o Google conseguem recuperá-la.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon" aria-hidden="true">↺</div>
+          <h3>Restauração</h3>
+          <p>Use a mesma conta Google, ou o arquivo exportado, e a frase daquela cópia. Você vê uma prévia antes de confirmar. A restauração só é feita com o Me Avise vazio, para não misturar nem apagar dados. Talvez seja preciso permitir de novo alarmes e notificações no Android.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon" aria-hidden="true">▤</div>
+          <h3>Cópias guardadas</h3>
+          <p>Depois de um backup concluído, o app procura manter no Drive as cinco cópias verificadas mais recentes e tenta apagar as verificadas mais antigas. Você também pode exportar uma cópia criptografada para o local que escolher.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon" aria-hidden="true">✕</div>
+          <h3>Exclusão das cópias</h3>
+          <p>Desinstalar o app ou desconectar a conta no Me Avise não apaga as cópias. Para removê-las, abra as configurações do Google Drive, entre em “Gerenciar apps”, encontre o Me Avise e escolha excluir os dados ocultos do app. Arquivos exportados são apagados no local em que você os salvou.</p>
+        </article>
+      </div>
+      <p class="backup-note"><strong>O backup é manual.</strong> O Me Avise não faz backup automático. O recurso faz parte da versão 0.1.5, e a disponibilidade pode depender da versão instalada e da liberação do acesso ao Google Drive. Veja os detalhes na <a href="https://lanajuliana1987.github.io/me-avise-privacy/">Política de Privacidade</a>.</p>
+    </section>
+
+    <section class="shell" id="privacidade">
       <div class="privacy-card">
         <div>
           <span class="section-kicker">Privacidade e transparência</span>
-          <h3>Seus itens de organização ficam no aparelho.</h3>
-          <p>Lembretes, rotinas, compromissos e preferências do organizador são armazenados localmente. A versão de distribuição utiliza Google AdMob para publicidade e Google UMP para consentimento e opções de privacidade quando aplicável.</p>
+          <h3>Seus dados ficam no aparelho. A cópia no Drive é escolha sua.</h3>
+          <p>Lembretes, rotinas, compromissos e preferências do organizador são armazenados localmente. Se quiser, você pode enviar uma cópia criptografada ao seu próprio Google Drive. O Me Avise não tem servidores próprios e a desenvolvedora não recebe essa cópia.</p>
+          <p class="privacy-ads">A versão de distribuição utiliza Google AdMob para publicidade e Google UMP para consentimento e opções de privacidade quando aplicável.</p>
           <div class="hero-actions">
             <a class="btn btn-secondary" href="https://lanajuliana1987.github.io/me-avise-privacy/">Ler política completa</a>
           </div>
         </div>
         <div class="privacy-points">
           <div class="privacy-point">✓ Sem conta obrigatória para usar o aplicativo</div>
+          <div class="privacy-point">✓ Backup no Drive somente quando você pede, criptografado antes do envio</div>
           <div class="privacy-point">✓ Conteúdo dos lembretes não é usado para segmentação personalizada de anúncios</div>
           <div class="privacy-point">✓ Microfone acionado somente quando você escolhe usar voz</div>
         </div>
